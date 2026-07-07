@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
+
+.booking-section {
+  padding: var(--space-96) 0;
+  background-color: var(--bg-color);
+  position: relative;
+  z-index: 50;
+  margin-top: -15vh; /* Strong overlap over Connection Map */
+  overflow: hidden;
+}
+
+/* Layout Overhaul */
+.booking-layout-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-96) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+}
+
+@media (min-width: 768px) {
+  .booking-layout-wrapper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end; /* Push paper to the right */
+  }
+}
+
+/* Massive Typography Layer (Now an absolute foreground layer) */
+.booking-typography-layer {
+  position: relative;
+  z-index: 30; /* Moved ABOVE the paper */
+  margin-bottom: var(--space-48);
+  pointer-events: none; /* Crucial: allows clicks to pass through to the form */
+}
+
+@media (min-width: 768px) {
+  .booking-typography-layer {
+    position: absolute;
+    left: var(--space-24);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    margin-bottom: 0;
+  }
+}
+
+.booking-massive-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 10rem); /* Adjusted for mobile */
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: #ffffff; /* Must be pure white for difference mode to work perfectly */
+  mix-blend-mode: difference; /* Inverts color over the paper */
+  margin: 0;
+  white-space: normal;
+}
+
+@media (min-width: 768px) {
+  .booking-massive-title {
+    white-space: nowrap;
+  }
+}
+
+/* Overlapping Paper Layer */
+.booking-form-layer {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .booking-form-layer {
+    max-width: 650px;
+    margin-right: var(--space-24);
+  }
+}
+
+/* Setlist Paper - Premium Realism */
+.setlist-paper {
+  position: relative;
+  background-color: #F0EEE9;
+  
+  /* Complex background: grain, coffee aging, fold lines */
+  background-image: 
+    /* 1. Subtle coffee aging at corners */
+    radial-gradient(circle at 100% 100%, rgba(139, 69, 19, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 0% 0%, rgba(139, 69, 19, 0.03) 0%, transparent 50%),
+    /* 2. Fold shadows (vertical and horizontal soft lines) */
+    linear-gradient(90deg, transparent 48%, rgba(0,0,0,0.015) 50%, transparent 52%),
+    linear-gradient(0deg, transparent 30%, rgba(0,0,0,0.01) 32%, transparent 34%),
+    /* 3. Extremely subtle noise grain */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  
+  padding: var(--space-32) var(--space-16);
+  color: #1F1F1F;
+  margin-top: 10px;
+  border-radius: 1px;
+  box-shadow: 
+    /* Edge wear inner shadow */
+    inset 0 0 30px rgba(139, 69, 19, 0.02),
+    /* Environmental shadow */
+    0 20px 40px rgba(0,0,0,0.4);
+    
+  transform-origin: center center;
+  will-change: transform, box-shadow;
+}
+
+@media (min-width: 768px) {
+  .setlist-paper {
+    padding: var(--space-64) var(--space-48);
+  }
+}
+
+/* Subtle Top Perforation */
+.setlist-paper::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: radial-gradient(circle at 10px 0, transparent 3px, #F0EEE9 3.5px);
+  background-size: 20px 8px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 -1px 1px rgba(0,0,0,0.08));
+}
+
+/* Paper Slam Animation */
+.setlist-paper.slammed {
+  animation: paperSlam 0.4s var(--ease-strike) forwards;
+}
+
+@keyframes paperSlam {
+  0% { transform: scale(1) translateZ(0); }
+  20% { transform: scale(0.995) translateY(4px) rotate(-0.3deg) translateZ(0); box-shadow: inset 0 0 30px rgba(139, 69, 19, 0.02), 0 10px 20px rgba(0,0,0,0.5); }
+  100% { transform: scale(1) translateY(0) rotate(0) translateZ(0); box-shadow: inset 0 0 30px rgba(139, 69, 19, 0.02), 0 20px 40px rgba(0,0,0,0.4); }
+}
+
+/* Form Styles */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  position: relative;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #555;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(0,0,0,0.1);
+  padding: var(--space-8) 0;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  color: #111;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.2s var(--ease-strike);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-bottom-color: var(--accent-color);
+}
+
+.form-input::placeholder, .form-textarea::placeholder {
+  color: rgba(0,0,0,0.25);
+  font-style: italic;
+}
+
+/* Form Footer */
+.form-footer {
+  margin-top: var(--space-32);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.handwritten-label {
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  color: #111;
+  transform: rotate(-4deg);
+  margin-left: 10px;
+}
+
+.submit-btn {
+  background-color: var(--accent-color);
+  color: #111;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: var(--space-16) var(--space-32);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-strike), background-color 0.3s var(--ease-decay);
+  box-shadow: 0 4px 10px rgba(200, 120, 60, 0.2);
+}
+
+.submit-btn:hover {
+  background-color: #d8894d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(200, 120, 60, 0.3);
+}
+
+/* Stamp Animation - Realistic Ink */
+.stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg) scale(3) translateZ(0);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 6rem);
+  color: rgba(180, 60, 30, 0.85); /* Deep imperfect red/amber ink */
+  border: 8px solid rgba(180, 60, 30, 0.85);
+  border-radius: 4px 8px 3px 6px; /* Imperfect border radii */
+  padding: 10px 24px;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  mix-blend-mode: multiply; /* Crucial for realistic paper bleed */
+  will-change: transform, opacity;
+  /* Imperfect internal ink distribution */
+  box-shadow: inset 0 0 10px rgba(180, 60, 30, 0.2);
+}
+
+.stamp.visible {
+  /* Stamp hits right before paper reacts (around 0.2s mark) */
+  animation: stampIn 0.4s var(--ease-strike) forwards;
+}
+
+@keyframes stampIn {
+  0% { transform: translate(-50%, -50%) rotate(-25deg) scale(3) translateZ(0); opacity: 0; }
+  40% { opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1) translateZ(0); opacity: 0.85; }
+}

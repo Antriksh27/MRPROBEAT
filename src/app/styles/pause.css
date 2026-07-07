@@ -1,0 +1,28 @@
+/* Pause Section - The Void */
+.pause-section {
+  width: 100vw;
+  background-color: var(--bg-color);
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-quote-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 0 var(--space-24);
+  text-align: center;
+}
+
+.pause-quote {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0; /* GSAP reveals it */
+  will-change: transform, opacity;
+}

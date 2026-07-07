@@ -1,0 +1,65 @@
+.footer-section {
+  padding: var(--space-64) 0;
+  background-color: var(--bg-color);
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  overflow: hidden;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-48);
+  margin-top: var(--space-32);
+}
+
+@media (min-width: 768px) {
+  .footer-links {
+    gap: var(--space-96);
+  }
+}
+
+.footer-link {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-decay);
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+}
+
+/* Massive Atmospheric Sign-Off */
+.footer-final-wrapper {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-64) var(--space-24);
+  pointer-events: none;
+}
+
+.footer-final {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 12vw, 12rem);
+  text-transform: uppercase;
+  line-height: 0.85;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  text-align: center;
+  will-change: opacity, text-shadow;
+}
+
+.footer-final span {
+  display: block;
+}

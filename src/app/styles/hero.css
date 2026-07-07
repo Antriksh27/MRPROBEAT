@@ -1,0 +1,249 @@
+/* Hero Section */
+.hero {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  margin-bottom: 30vh; /* Offsets the About section's negative margin for a perfect fullscreen initial load */
+  overflow: hidden;
+  background-color: var(--bg-color);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background Video */
+.hero-video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  opacity: 0.6; /* Dim the video slightly to keep text powerful */
+  transition: filter 1.2s var(--ease-decay), opacity 1.2s var(--ease-decay);
+}
+
+/* When scrolled, transition to full color */
+.hero-scrolled .hero-video {
+  filter: grayscale(0%);
+  opacity: 0.8;
+}
+
+/* Overlays */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease-decay);
+}
+
+.hero-overlay.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  /* Make slightly larger to prevent edges showing during jitter */
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+  animation: grainJitter 0.4s steps(4) infinite;
+  will-change: transform;
+}
+
+@keyframes grainJitter {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(1%, -1%); }
+  50% { transform: translate(-1%, 1%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(1%, 1%); }
+}
+
+/* Faint Stage Spotlight Sweep */
+.hero-light-sweep {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  /* An amber beam shining from the top center down */
+  background: conic-gradient(from 180deg at 50% -10%, transparent 155deg, rgba(200, 120, 60, 0.06) 180deg, transparent 205deg);
+  z-index: 2;
+  pointer-events: none;
+  animation: spotlightSweep 20s ease-in-out infinite alternate;
+  transform-origin: 50% -10%;
+  will-change: transform;
+}
+
+@keyframes spotlightSweep {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+
+.hero-scrolled .hero-overlay.grain {
+  opacity: 0.06; /* Fade out slightly on scroll */
+}
+
+.hero-overlay.vignette {
+  background: radial-gradient(circle at center, transparent 30%, rgba(10, 10, 10, 0.95) 100%);
+  pointer-events: none;
+}
+
+/* Atmosphere Physics Layer */
+.hero-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2; /* In front of video, behind text */
+  mix-blend-mode: screen; /* Bloom the highlights slightly */
+}
+
+/* Stage Lights (Volumetric Cones) */
+.hero-stage-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  /* Dual radial gradients from top left and top right acting as stage spotlights hitting the fog */
+  background: 
+    radial-gradient(ellipse at 20% -10%, rgba(242, 240, 235, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% -10%, rgba(242, 240, 235, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% -20%, rgba(242, 240, 235, 0.05) 0%, transparent 80%);
+}
+
+.hero-scrolled .hero-overlay.vignette {
+  opacity: 0.8; /* Reduce dark borders when color comes in */
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  width: 100%;
+  padding: 0 var(--space-24);
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 1.2s var(--ease-decay);
+}
+
+.hero-scrolled .hero-content {
+  transform: translateY(-40px); /* Shift upward on scroll */
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 12vw, 12rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-16);
+  
+  /* Cinematic Transparent Outline Effect */
+  color: rgba(255, 255, 255, 0.1);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+  text-stroke: 2px rgba(255, 255, 255, 0.9); /* Standard syntax fallback */
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+}
+
+/* Bottom Elements */
+.hero-bottom {
+  position: absolute;
+  bottom: var(--space-32);
+  left: 0;
+  width: 100%;
+  padding: 0 var(--space-24);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease-decay), transform 1.2s var(--ease-decay);
+}
+
+@media (min-width: 768px) {
+  .hero-bottom {
+    padding: 0 var(--container-padding-desktop);
+    bottom: var(--space-48);
+  }
+}
+
+.hero-bpm, .hero-scroll-text {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background-color: var(--text-muted);
+  opacity: 0.5;
+  overflow: hidden;
+  position: relative;
+}
+
+.scroll-dot {
+  width: 1px;
+  height: 12px;
+  background-color: var(--text-primary);
+  animation: scrollAnim 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+@keyframes scrollAnim {
+  0% { transform: translateY(-12px); }
+  100% { transform: translateY(48px); }
+}
+
+/* Gradient bleed into next section */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 25vh;
+  background: linear-gradient(to bottom, transparent, var(--bg-color));
+  z-index: 5;
+  pointer-events: none;
+}

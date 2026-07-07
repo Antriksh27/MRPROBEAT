@@ -1,0 +1,55 @@
+@import './styles/variables.css';
+@import './styles/reset.css';
+@import './styles/typography.css';
+@import './styles/grid.css';
+@import './styles/components.css';
+@import './styles/navbar.css';
+@import './styles/cursor.css';
+@import './styles/hero.css';
+@import './styles/about.css';
+@import './styles/performances.css';
+@import './styles/global-reach.css';
+@import './styles/booking.css';
+@import './styles/footer.css';
+@import './styles/act-indicator.css';
+
+/* Global Navigation Transitions */
+.nav-flash {
+  animation: grayscaleFlash 0.6s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes grayscaleFlash {
+  0% { filter: grayscale(100%) contrast(1.2); }
+  100% { filter: grayscale(0%) contrast(1); }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lenis Smooth Scroll Recommended CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
